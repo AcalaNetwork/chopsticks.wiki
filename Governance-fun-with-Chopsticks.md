@@ -92,7 +92,7 @@ await api.rpc('dev_newBlock')
 
 Note that we can specify the dispatch origin. This means we can simulate the outcome of a call when dispatched by a particular OpenGov tracks.
 
-For example, this simulates to spend 100 KSM from SmallTipper track
+For example, this simulates to spend 100 KSM from `SmallTipper` track
 
 ```ts
 const number = (await api.rpc.chain.getHeader()).number.toNumber()
@@ -121,7 +121,7 @@ and it will fail with `treasury.InsufficientPermission` error indicate `SmallTip
 
 ## Propose Bounty
 
-A bounty have multiple phases: Proposed, Approved, Funded, CuratorProposed, Active, PendingPayout. (Code: https://github.com/paritytech/polkadot-sdk/blob/048a9c2744ca83ef6faeadd2cd19466295d52b9d/substrate/frame/bounties/src/lib.rs#L147-L175)
+A bounty have multiple phases: `Proposed`, `Approved`, `Funded`, `CuratorProposed`, `Active`, `PendingPayout`. (Code: https://github.com/paritytech/polkadot-sdk/blob/048a9c2744ca83ef6faeadd2cd19466295d52b9d/substrate/frame/bounties/src/lib.rs#L147-L175)
 
 It is only possible to propose a curator after the bounty is approved and fund and treasury only fund bounty and other spending proposals every funding period (6 days in Kusama and 24 days in Polkadot). This means it is not possible to have a single referendum to approve a bounty and propose a curator. Except with Treasurer origin, which have access to `scheduler.schedule` call. The original intention is to allow treasurer origin to schedule reoccurring payouts, but in this case, can also be used to schedule propose curator after the bounty is funded.
 
@@ -154,4 +154,4 @@ This will dispatch a proposal using Treasurer origin to approve bounty 25, and s
 
 The scheduled call can be found at https://polkadot.js.org/apps/?rpc=ws%3A%2F%2F127.0.0.1%3A8000#/scheduler
 
-Then we can do a time warp with `await api.rpc('dev_newBlock', { count: 2, unsafeBlockHeight: 20995200 })` to directly build block 20995200 and 20995201. Note this is unsafe as it skips all the block between current block and 20995200. But we shall see the bounty status for bounty 25 is CuratorProposed now.
+Then we can do a time warp with `await api.rpc('dev_newBlock', { count: 2, unsafeBlockHeight: 20995200 })` to directly build block 20995200 and 20995201. Note this is unsafe as it skips all the block between current block and 20995200. But we shall see the bounty status for bounty 25 is `CuratorProposed` now.
