@@ -9,13 +9,16 @@ The developer docs can be found at https://acalanetwork.github.io/chopsticks/doc
 
 ## Prerequisites
 
-- Install nodejs https://nodejs.org/en
+- Install nodejs: https://nodejs.org/en
+- OR install bun: https://bun.sh
 
 ## Run Chopsticks
 
 ### Single Network
 
 `npx @acala-network/chopsticks@latest --config kusama`
+
+Or use `bunx` instead of `npx` if using bun.
 
 List of available networks can be found here: https://github.com/AcalaNetwork/chopsticks/tree/master/configs
 
